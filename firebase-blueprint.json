@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Optional cloud-synced French learning progress for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the progress owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "practisedPhraseIds": {
+          "type": "array",
+          "description": "List of practised phrase IDs (max 100 items)"
+        },
+        "completedDialogueIds": {
+          "type": "array",
+          "description": "List of completed dialogue IDs (max 50 items)"
+        },
+        "dialogueStepById": {
+          "type": "object",
+          "description": "Map from dialogue ID to current step index (max 20 entries)"
+        },
+        "completedTranslationIds": {
+          "type": "array",
+          "description": "List of attempted translation exercise IDs (max 100 items)"
+        },
+        "correctTranslationIds": {
+          "type": "array",
+          "description": "List of mastered translation exercise IDs (max 100 items)"
+        },
+        "completedFillBlankIds": {
+          "type": "array",
+          "description": "List of attempted fill-in-the-blank exercise IDs (max 100 items)"
+        },
+        "correctFillBlankIds": {
+          "type": "array",
+          "description": "List of mastered fill-in-the-blank exercise IDs (max 100 items)"
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "Preferred audio playback speed",
+          "enum": [1, 0.75]
+        },
+        "lastActivity": {
+          "type": "object",
+          "description": "Most recent learning activity metadata or null"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress record was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress record was last updated"
+        }
+      },
+      "required": [
+        "ownerId",
+        "practisedPhraseIds",
+        "completedDialogueIds",
+        "dialogueStepById",
+        "completedTranslationIds",
+        "correctTranslationIds",
+        "completedFillBlankIds",
+        "correctFillBlankIds",
+        "speechRate",
+        "lastActivity",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/userProgress/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Owner-only document storing a signed-in user's synced French travel learning progress."
+    }
+  }
+}

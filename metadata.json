@@ -1,0 +1,6 @@
+{
+  "name": "Un Croissant, s'il vous plaît",
+  "description": "A simple, practical French travel companion for English-speaking visitors to find everyday phrases, understand sentence structure, hear pronunciation, and practise realistic situations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
